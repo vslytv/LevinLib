@@ -19,6 +19,16 @@ parabola, hyperbola) where possible.
 - Serialization: scenes, solver settings, and results can be saved and
   loaded as plain text for bug reproduction.
 
+## Screenshots
+
+Main window with the sphere-plane scene and the result panel:
+
+![Demo overview](docs/demo-overview.png)
+
+Tilted cylinder-cone scene with two trimmed intersection curves:
+
+![Two intersection curves](docs/demo-two-curves.png)
+
 ## Contents
 
 1. [Build and install](#build-and-install)
@@ -36,14 +46,26 @@ parabola, hyperbola) where possible.
 
 ## Build and install
 
-Requirements: CMake 3.14+, a C++17 compiler (g++ or clang++). Eigen is
-fetched automatically during configure.
+Requirements: CMake 3.14+, a C++17 compiler (g++ or clang++), and
+network access during configure (Eigen, GoogleTest, and the demo
+dependencies are fetched automatically). Building the demo also needs
+GLFW prerequisites: on Linux install the X11 and OpenGL development
+packages (`libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev
+libxi-dev libgl1-mesa-dev`); on Windows a Visual Studio 2019 or newer
+installation with the C++ workload provides everything.
 
 ```sh
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
-ctest --test-dir build          # 352 tests
+ctest --test-dir build          # 372 tests
 cmake --install build --prefix /opt/levin
+```
+
+One-shot scripts configure, build, and optionally run the test suite:
+
+```sh
+bash scripts/build.sh --test    # Linux
+scripts\build.bat --test        # Windows (Visual Studio generator)
 ```
 
 A minimal consumer:
@@ -345,7 +367,7 @@ Honest list; each item is reproducible from the test suite.
 
 ## Testing
 
-The repository ships 352 GoogleTest cases covering pair families,
+The repository ships 372 GoogleTest cases covering pair families,
 degenerate contacts, UV-window conditions, precision modes, sampling
 contracts, NURBS structure, serialization round trips, and metamorphic
 invariants (scale, rigid motion, reference-origin). Run with
